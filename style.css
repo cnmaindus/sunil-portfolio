@@ -1,11 +1,18 @@
 
+
 /* RESET */
 
 
 
 
 
+
+
+
+
+
 /* FORGED BASE FONT */
+
 
 @font-face {
     font-family: 'ForgedBase';
@@ -15,7 +22,9 @@
     font-display: swap;
 }
 
+
 /* HERO HEADING */
+
 
 .brush-font {
     font-family: 'ForgedBase', sans-serif;
@@ -27,23 +36,29 @@
 }
 
 
+
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+
 html {
     scroll-behavior: smooth;
 }
 
+
 body {
     background: #ac8989;
     color: white;
-    font-family: Arial, sans-serif;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
+
 /* NAVIGATION */
+
 
 .navbar {
     width: 100%;
@@ -52,7 +67,9 @@ body {
     justify-content: space-between;
     align-items: center;
     background: #e7dada;
+    border-bottom: 1px solid #ac8989;
 }
+
 
 .logo {
     color: #000000;
@@ -62,6 +79,7 @@ body {
     text-decoration: none;
 }
 
+
 nav a {
     color: rgb(0, 0, 0);
     text-decoration: none;
@@ -69,60 +87,188 @@ nav a {
     transition: 0.3s;
 }
 
+
 nav a:hover {
     color: #c5a46d;
 }
 
-/* HERO SECTION */
+
+
+
+/* =================================
+   HERO SECTION - EASY ADJUSTMENT
+================================= */
+
+
+/* MAIN SETTINGS */
+
+
 
 .hero {
-    min-height: 85vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 60px 20px;
+    /* HERO BACKGROUND IMAGE */
     background:
         linear-gradient(
-            rgba(0, 0, 0, 0.75),
-            rgba(0, 0, 0, 0.85)
+            rgba(20, 10, 15, 0.40),
+            rgba(20, 10, 15, 0.40)
         ),
-        url("images/hero.jpg");
+        url("images/hero-background.jpg");
 
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 85vh;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 40px;
+    padding: 60px 10%;
 }
+
+
+
+
+
+
+
+/* LEFT IMAGE SETTINGS */
+
+
+
+
+/* LEFT HERO IMAGE */
+
+
+.hero-image {
+    width: 100%;
+    height: 85vh;
+
+
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+
+    transform: translateX(-200px);
+}
+
+
+.hero-image img {
+    width: 300%;
+    max-width: 1400px;
+    height: 100%;
+
+
+    object-fit: contain;
+    object-position: left center;
+}
+
+
+
+
+
+
+/* =================================
+   RIGHT SIDE TEXT SETTINGS
+================================= */
+
+
+
 
 .hero-content {
-    max-width: 850px;
+    width: 45%;
+    text-align: left;
+    transform: translateX(0px);
 }
 
+
+
+
+/* SUBTITLE */
 .subtitle {
-    color: #f2788b;
+    color: #e7dada;
     letter-spacing: 7px;
     font-size: 13px;
-}
-
-.section-label {
-    color: #181818;
-    letter-spacing: 4px;
-    font-size: 13px;
-}
-
-
-.hero h2 {
-    font-size: 24px;
-    font-weight: normal;
+    text-align: left;
     margin-bottom: 20px;
 }
 
-.description {
-    color: #cccccc;
-    line-height: 1.8;
-    margin-bottom: 30px;
+
+/* MAIN HEADING */
+.brush-font {
+    font-family: 'ForgedBase', sans-serif;
+    font-size: clamp(55px, 9vw, 100px);
+    font-weight: normal;
+    letter-spacing: 5px;
+    line-height: 1;
+    color: white;
+    margin-bottom: 15px;
 }
 
+
+/* BRUSH BUTTON POSITION */
+.hero-content .brush-button {
+    margin-top: 10px;
+}
+
+
+
+
+/* HERO MOBILE RESPONSIVE */
+
+
+@media (max-width: 700px) {
+
+
+    .hero {
+        flex-direction: column;
+        min-height: auto;
+        gap: 30px;
+        padding: 50px 7%;
+    }
+
+
+    .hero-image {
+        width: 100%;
+        justify-content: center;
+        transform: none;
+    }
+
+
+    .hero-image img {
+        width: 100%;
+        max-width: 280px;
+        height: 300px;
+    }
+
+
+    .hero-content {
+        width: 100%;
+        text-align: center;
+        transform: none;
+    }
+
+
+    .subtitle {
+        text-align: center;
+        letter-spacing: 3px;
+        font-size: 11px;
+    }
+
+
+    .brush-font {
+        font-size: clamp(45px, 12vw, 65px);
+    }
+}
+
+
+
+
 /* ABOUT SECTION */
+
 
 .about {
     padding: 100px 12%;
@@ -130,27 +276,31 @@ nav a:hover {
     line-height: 1.9;
 }
 
+
 .about h2,
-.experience h2,
-.contact h2 {
-    color: #c5a46d;
+.experience h2{
+    color: #181818;
     font-size: 36px;
     margin: 25px 0;
 }
 
+
 .about p:last-child {
     max-width: 750px;
     margin: auto;
-    color: #cccccc;
+    color: #e7dada;
 }
 
+
 /* EXPERIENCE */
+
 
 .experience {
     padding: 100px 8%;
     text-align: center;
     background: #e7dada;
 }
+
 
 .stats {
     display: grid;
@@ -159,51 +309,472 @@ nav a:hover {
     margin-top: 50px;
 }
 
+
 .stat-card {
     padding: 40px 20px;
     border: 1px solid #e7dada;
     background: #ac8989;
 }
 
+
 .stat-card h3 {
     font-size: 50px;
-    color: #c5a46d;
+    color: #181818;
 }
+
 
 .stat-card p {
     margin-top: 15px;
     color: #181818;
 }
 
+
 /* CONTACT */
 
+
 .contact {
-    padding: 100px 20px;
-    text-align: center;
+    padding: 60px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
     line-height: 2;
 }
 
-.contact p {
-    color: #cccccc;
+
+/* LEFT SIDE HEADING */
+
+
+.contact-heading {
+    text-align: left;
+    max-width: 650px;
 }
 
+
+.contact p {
+    color: #e7dada;
+}
+
+
+/* contact align */
+.contact-links {
+    padding: 10px 10px;
+    text-align: right;
+    line-height: 2;
+}
+
+
+.contact h2 {
+    color: #181818;
+    font-size: 48px;
+    margin: 25px 0;
+}
+
+
+/* RIGHT SIDE LINKS */
+
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 5px;
+}
+
+
+.contact-links .link {
+    color: #e7dada;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+.contact-links .link:hover {
+    text-decoration: underline;
+}
+
+
+/* LOCATION */
+
+
+.contact-location {
+    color: #181818;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 5px;
+    padding: 0px 10px
+}
+
+
+/* DIAGONAL ARROW BESIDE CONTACT LINKS */
+
+
+.contact-links .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s ease;
+}
+
+
+.link-arrow {
+    display: inline-block;
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+
+.contact-links .link:hover .link-arrow {
+    transform: translate(4px, -4px);
+}
+
+
+
+
+/* INSTAGRAM GLASS 3D EFFECT */
+
+
+.instagram-glass {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+
+    padding: 5px 25px;
+    min-width: 180px;
+
+
+    color: #ffffff !important;
+    text-decoration: none !important;
+
+
+    /* Transparent glass */
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+
+    /* Glass border and depth */
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+
+
+    transform: perspective(600px) rotateX(3deg);
+    transition: all 0.35s ease;
+}
+
+
+/* 3D HOVER */
+
+
+.instagram-glass:hover {
+    background: rgba(255, 255, 255, 0.22);
+
+
+    transform:
+        perspective(600px)
+        rotateX(0deg)
+        translateY(-6px);
+
+
+    box-shadow:
+        0 16px 30px rgba(0, 0, 0, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+
+/* ARROW MOVEMENT */
+
+
+.instagram-glass .link-arrow {
+    transition: transform 0.3s ease;
+}
+
+
+.instagram-glass:hover .link-arrow {
+    transform: translate(4px, -4px);
+}
+
+
+
+
+/* WHATSAPP GLASS 3D EFFECT */
+
+
+.whatsapp-glass {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+
+    padding: 5px 25px;
+    min-width: 180px;
+
+
+    color: #ffffff !important;
+    text-decoration: none !important;
+
+
+    /* Transparent glass */
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+
+    /* Glass border and depth */
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+
+
+    transform: perspective(600px) rotateX(3deg);
+    transition: all 0.35s ease;
+}
+
+
+/* 3D HOVER */
+
+
+.whatsapp-glass:hover {
+    background: rgba(255, 255, 255, 0.22);
+
+
+    transform:
+        perspective(600px)
+        rotateX(0deg)
+        translateY(-6px);
+
+
+    box-shadow:
+        0 16px 30px rgba(0, 0, 0, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+
+/* ARROW MOVEMENT */
+
+
+.whatsapp-glass .link-arrow {
+    transition: transform 0.3s ease;
+}
+
+
+.whatsapp-glass:hover .link-arrow {
+    transform: translate(4px, -4px);
+}
+
+
+
+
+/* TELEPHONE GLASS 3D EFFECT */
+
+
+.telephone-glass {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+
+    padding: 5px 25px;
+    min-width: 180px;
+
+
+    color: #ffffff !important;
+    text-decoration: none !important;
+
+
+    /* Transparent glass */
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+
+    /* Glass border and depth */
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+
+
+    transform: perspective(600px) rotateX(3deg);
+    transition: all 0.35s ease;
+}
+
+
+/* 3D HOVER */
+
+
+.telephone-glass:hover {
+    background: rgba(255, 255, 255, 0.22);
+
+
+    transform:
+        perspective(600px)
+        rotateX(0deg)
+        translateY(-6px);
+
+
+    box-shadow:
+        0 16px 30px rgba(0, 0, 0, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+
+/* ARROW MOVEMENT */
+
+
+.telephone-glass .link-arrow {
+    transition: transform 0.3s ease;
+}
+
+
+.telephone-glass:hover .link-arrow {
+    transform: translate(4px, -4px);
+}
+
+
+
+
+/* EMAIL GLASS 3D EFFECT */
+
+
+.email-glass {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+
+    padding: 5px 25px;
+    min-width: 180px;
+
+
+    color: #ffffff !important;
+    text-decoration: none !important;
+
+
+    /* Transparent glass */
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+
+    /* Glass border and depth */
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+
+
+    transform: perspective(600px) rotateX(3deg);
+    transition: all 0.35s ease;
+}
+
+
+/* 3D HOVER */
+
+
+.email-glass:hover {
+    background: rgba(255, 255, 255, 0.22);
+
+
+    transform:
+        perspective(600px)
+        rotateX(0deg)
+        translateY(-6px);
+
+
+    box-shadow:
+        0 16px 30px rgba(0, 0, 0, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+
+/* ARROW MOVEMENT */
+
+
+.email-glass .link-arrow {
+    transition: transform 0.3s ease;
+}
+
+
+.email-glass:hover .link-arrow {
+    transform: translate(4px, -4px);
+}
+
+
+/* MOBILE */
+
+
+@media (max-width: 700px) {
+    .contact {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+
+    .contact h2 {
+        font-size: 36px;
+    }
+
+
+    .contact-links {
+        align-items: flex-start;
+    }
+}
+
+
+
+
 /* FOOTER */
+
 
 footer {
     text-align: center;
     padding: 25px;
+    font-size: 70%;
     background: #e7dada;
     color: rgb(0, 0, 0);
 }
 
+
 /* MOBILE RESPONSIVE */
 
+
 @media (max-width: 700px) {
+
 
     .navbar {
         flex-direction: column;
         gap: 20px;
     }
+
 
     nav {
         display: flex;
@@ -212,17 +783,21 @@ footer {
         gap: 15px;
     }
 
+
     nav a {
         margin: 0;
     }
+
 
     .stats {
         grid-template-columns: 1fr;
     }
 
+
     .hero h2 {
         font-size: 19px;
     }
+
 
     .about h2,
     .experience h2,
@@ -232,10 +807,15 @@ footer {
 }
 
 
+
+
 /* REALISTIC PAINT BRUSH BUTTON */
 
 
+
+
 /* BRUSH STROKE BUTTON */
+
 
 .brush-button {
     display: inline-flex;
@@ -243,23 +823,31 @@ footer {
     align-items: center;
     justify-content: center;
 
+
     width: 330px;
     height: 115px;
+
 
     background-image: url("images/pink-brush.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: 100% 100%;
 
+
     text-decoration: none;
+
 
     transition: all 0.35s ease;
 }
 
+
 /* TEXT BLENDED WITH PAINT */
 
 
+
+
 /* BRUSH STROKE BUTTON */
+
 
 .brush-button {
     display: inline-flex;
@@ -267,44 +855,57 @@ footer {
     align-items: center;
     justify-content: center;
 
+
     width: 330px;
     height: 115px;
+
 
     background-image: url("images/pink-brush.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: 100% 100%;
 
+
     text-decoration: none;
+
 
     transition: all 0.35s ease;
 }
 
+
 /* TEXT BLENDED WITH PAINT */
+
+
 
 
 .brush-button span {
     position: relative;
     z-index: 1;
 
+
     color: #fff5f8;
     font-family: Arial, sans-serif;
     font-size: 15px;
     font-weight: 700;
 
+
     letter-spacing: 3px;
     text-transform: uppercase;
+
 
     /* Blend text with brush texture */
     mix-blend-mode: soft-light;
     opacity: 0.95;
 
+
     /* Natural painted appearance */
     text-shadow:
         0 1px 2px rgba(120, 35, 65, 0.25);
 
+
     transition: 0.3s ease;
 }
+
 
 .brush-button:hover span {
     color: #ffffff;
@@ -312,7 +913,10 @@ footer {
 }
 
 
+
+
 /* MOBILE */
+
 
 @media (max-width: 700px) {
     .brush-button {
@@ -320,20 +924,26 @@ footer {
         height: 100px;
     }
 
+
     .brush-button span {
         font-size: 13px;
     }
 }
 
 
+
+
 /* HOVER EFFECT */
+
 
 .brush-button:hover {
     transform: scale(1.05);
     filter: drop-shadow(0 3px 10px rgba(255, 150, 190, 0.4));
 }
 
+
 /* MOBILE */
+
 
 @media (max-width: 700px) {
     .brush-button {
@@ -341,10 +951,13 @@ footer {
         height: 100px;
     }
 
+
     .brush-button span {
         font-size: 13px;
     }
 }
+
+
 
 
 .brush-button span {
@@ -352,12 +965,15 @@ footer {
     z-index: 1;
 }
 
+
 .brush-button:hover {
     transform: scale(1.06);
     filter: drop-shadow(0 0 10px rgba(255, 150, 190, 0.6));
 }
 
+
 /* MOBILE */
+
 
 @media (max-width: 700px) {
     .brush-button {
@@ -369,17 +985,23 @@ footer {
 
 
 
+
+
+
 /* FILMOGRAPHY */
+
 
 .filmography {
     padding: 100px 8%;
     background: #e7dada;
 }
 
+
 .film-heading {
     text-align: center;
     margin-bottom: 70px;
 }
+
 
 .film-heading h2 {
     color: #c5a46d;
@@ -387,13 +1009,16 @@ footer {
     margin: 20px 0;
 }
 
+
 .film-intro {
     color: #181818;
 }
 
+
 .film-category {
     margin-bottom: 80px;
 }
+
 
 .film-category h3 {
     font-size: 25px;
@@ -403,13 +1028,16 @@ footer {
     padding-bottom: 15px;
 }
 
+
 .film-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 30px;
 }
 
+
 /* POSTER ONLY - NO CARD BOX */
+
 
 .film-card {
     background: transparent;
@@ -420,13 +1048,17 @@ footer {
     transition: 0.3s ease;
 }
 
+
 .film-card:hover {
     transform: translateY(-6px);
     background: transparent;
 }
 
 
+
+
 /* FILM POSTER - PORTRAIT SIZE */
+
 
 .film-card img {
     display: block;
@@ -442,11 +1074,14 @@ footer {
 }
 
 
+
+
 .film-card h4 {
     color: #181818;
     margin-top: 18px;
     font-size: 19px;
 }
+
 
 .film-card p {
     color: #c5a46d;
@@ -454,25 +1089,33 @@ footer {
     font-size: 14px;
 }
 
+
 /* RESPONSIVE GALLERY */
 
+
 @media (max-width: 800px) {
+
 
     .film-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
+
 }
 
+
 @media (max-width: 500px) {
+
 
     .film-grid {
         grid-template-columns: 1fr;
     }
 
+
     .film-heading h2 {
         font-size: 35px;
     }
+
 
     .film-card img {
         height: auto;
@@ -480,10 +1123,14 @@ footer {
         object-fit: contain;
     }
 
+
 }
 
 
+
+
 /* LIGHTNING TEXT HOVER EFFECT */
+
 
 .lightning-text {
     display: inline-block;
@@ -491,10 +1138,13 @@ footer {
     transition: all 0.3s ease;
 }
 
+
 /* Lightning glow on hover */
+
 
 .lightning-text:hover {
     color: #ffffff;
+
 
     text-shadow:
         0 0 5px #ffffff,
@@ -503,10 +1153,13 @@ footer {
         0 0 35px #ff416d,
         0 0 55px #eedce0;
 
+
     animation: lightning 1.2s infinite;
 }
 
+
 /* Electric flickering animation */
+
 
 @keyframes lightning {
     0%, 100% {
@@ -517,9 +1170,11 @@ footer {
             0 0 30px #ff416d;
     }
 
+
     20% {
         opacity: 0.8;
     }
+
 
     25% {
         opacity: 1;
@@ -529,9 +1184,11 @@ footer {
             0 0 45px #ff1744;
     }
 
+
     50% {
         opacity: 0.9;
     }
+
 
     75% {
         opacity: 1;
@@ -539,15 +1196,215 @@ footer {
 }
 
 
-.link {
-    color: #cccccc;
-    text-decoration: none;
+
+
+
+
+
+
+/* STATIC LIGHTNING BORDER FOR FILM POSTERS */
+
+
+.film-card img {
+    border: 2px solid #c5a46d;
+
+
+    box-shadow:
+        0 0 5px #ffffff,
+        0 0 10px #c5a46d,
+        0 0 20px #c5a46d;
+
+
+    transition: transform 0.3s ease;
+}
+
+
+/* POSTER HOVER */
+
+
+.film-card img:hover {
+    transform: scale(1.03);
+}
+
+
+/* POSTER POPUP */
+
+.poster-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+.poster-modal img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 2px solid #d4af37;
+    border-radius: 10px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+
+    color: white;
+    background: transparent;
+    border: none;
+
+    font-size: 45px;
     cursor: pointer;
 }
 
-.link:hover {
-    text-decoration: underline;
+
+/* POPUP CONTENT */
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    max-width: 90%;
+    max-height: 90vh;
+}
+
+.poster-modal .modal-content img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+}
+
+.modal-details {
+    color: white;
+    font-size: 18px;
+    text-align: center;
+    letter-spacing: 2px;
 }
 
 
 
+/* =================================
+   NEW PREMIUM CONTACT SECTION
+================================= */
+
+.contact {
+    padding: 110px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    background: #ac8989;
+}
+
+/* LEFT SIDE */
+
+.contact-heading {
+    flex: 1 1 300px;
+    max-width: 550px;
+}
+
+.contact-heading .section-label {
+    color: #e7dada;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.contact-heading h2 {
+    color: #181818;
+    font-size: clamp(42px, 6vw, 65px);
+    margin-bottom: 20px;
+}
+
+.contact-description {
+    color: #ffffff;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 450px;
+}
+
+.contact-location {
+    color: #e7dada;
+    font-size: 14px;
+    margin-top: 30px;
+    letter-spacing: 2px;
+}
+
+/* RIGHT SIDE LINKS */
+
+.contact-links {
+    flex: 1 1 260px;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* CONTACT BUTTONS */
+
+.contact-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    padding: 18px 25px;
+
+    color: #181818;
+    background: rgba(231, 218, 218, 0.75);
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+
+    text-decoration: none;
+    font-size: 16px;
+    letter-spacing: 1px;
+
+    transition: 0.3s ease;
+}
+
+.contact-card:hover {
+    background: #e7dada;
+    transform: translateX(8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* ARROW */
+
+.contact-arrow {
+    font-size: 22px;
+    transition: transform 0.3s ease;
+}
+
+.contact-card:hover .contact-arrow {
+    transform: translate(4px, -4px);
+}
+
+/* MOBILE CONTACT DESIGN */
+
+@media (max-width: 700px) {
+
+    .contact {
+        padding: 75px 7%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 40px;
+    }
+
+    .contact-heading h2 {
+        font-size: 42px;
+    }
+
+    .contact-links {
+        width: 100%;
+    }
+
+}
