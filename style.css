@@ -190,8 +190,8 @@ nav a:hover {
 /* SUBTITLE */
 .subtitle {
     color: #e7dada;
-    letter-spacing: 7px;
-    font-size: 13px;
+    letter-spacing: 5px;
+    font-size: 11px;
     text-align: left;
     margin-bottom: 20px;
 }
@@ -269,27 +269,60 @@ nav a:hover {
 
 /* ABOUT SECTION */
 
-
 .about {
     padding: 100px 12%;
     text-align: center;
     line-height: 1.9;
 }
 
+/* ABOUT HEADING */
 
-.about h2,
+.about h2 {
+    color: #c5a46d;
+    font-size: 36px;
+    margin: 25px 0 40px;
+}
+
 .experience h2{
-    color: #181818;
+    color: #c5a46d;
     font-size: 36px;
     margin: 25px 0;
 }
 
+/* ABOUT PARAGRAPHS */
 
-.about p:last-child {
-    max-width: 750px;
-    margin: auto;
-    color: #e7dada;
+.about-content {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
 }
+
+.about-content p {
+    color: #181818;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .about {
+        padding: 65px 7%;
+    }
+
+    .about h2 {
+        font-size: 28px;
+    }
+
+    .about-content p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+}
+
 
 
 /* EXPERIENCE */
